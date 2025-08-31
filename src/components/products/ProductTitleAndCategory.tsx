@@ -1,12 +1,12 @@
 interface ProductTitleAndCategoryProps {
   title: string;
-  category: string;
+  
 }
 
-function ProductTitleAndCategory({ title, category }: ProductTitleAndCategoryProps) {
+function ProductTitleAndCategory({ title }: ProductTitleAndCategoryProps) {
   return (
     <h2 className="tovar">
-      {title}/ <span style={{ color: "red" }}>{category}</span>
+      {title}
     </h2>
   );
 }

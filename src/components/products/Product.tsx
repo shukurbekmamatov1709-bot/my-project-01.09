@@ -10,18 +10,18 @@ interface ProductProps {
   price: number;
   year: Date;
   inStock: boolean;
-  category: string;
+  otherStyle?: string; // ✅ опциональный проп
 }
 
 function Product(props: ProductProps) {
-  const otherStyle = props.category === "Electronics" ? "extra" : "";
+
 
   return (
-    <div className={`product ${otherStyle}`}>
+   <div className="product">
       {/* props 1 */}
       <ProductDate date={props.year} />
       {/* //props 2 */}
-      <ProductTitleAndCategory title={props.title} category={props.category} />
+      <ProductTitleAndCategory title={props.title}  />
       {/* //props 3  */}
       <ProductPrice price={props.price} />
       {/* //props 4 */}

@@ -1,21 +1,17 @@
 
-import { useState } from "react";
-import ProductForm from "./productForm";
-import Button from "./Button";
 
-function AddProduct() {
-  const [showForm, setShowForm] = useState(false);
+import type { ProductType } from "../../App";
+import ProductForm from "./ProductForm";
 
-  const handleAddClick = () => setShowForm(true);
-  const handleCancel = () => setShowForm(false);
+
+function AddProduct({onAdd}:{onAdd:(param:ProductType)=>void}) {
+ 
 
   return (
     <div>
-      {showForm ? (
-        <ProductForm onCancel={handleCancel} />
-      ) : (
-        <Button type="button" buttonText="Добавить" onClick={handleAddClick} />
-      )}
+     
+        <ProductForm  onAdd={onAdd}/>
+   
     </div>
   );
 }

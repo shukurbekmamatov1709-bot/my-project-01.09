@@ -4,10 +4,14 @@ interface ProductFieldsProps {
   labelText: string;
   placeholder: string;
   type: "text" | "number" | "date";
-  id: string;
+  id: string | number;
   css?: string;
   error?: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  value: string; 
 }
+
+type CombineProps = ProductFieldsProps & React.InputHTMLAttributes<HTMLInputElement>;
 
 function ProductFields({
   id,
@@ -16,8 +20,10 @@ function ProductFields({
   type,
   css,
   error,
-}: ProductFieldsProps) {
-  const productClassName = `fields_wrapper ` + css;
+  onChange,
+  value, 
+}: CombineProps) {
+  const productClassName = `fields_wrapper ${css ?? ""}`;
   const errorClassName = error ? "input error" : "input";
 
   return (
@@ -28,9 +34,12 @@ function ProductFields({
         type={type}
         placeholder={placeholder}
         id={id}
+        onChange={onChange}
+        value={value} // ✅ исправлено
       />
       {error && <p className="errorText">{error}</p>}
     </div>
   );
 }
+
 export default ProductFields;
