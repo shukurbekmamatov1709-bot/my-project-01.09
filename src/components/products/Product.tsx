@@ -14,14 +14,12 @@ interface ProductProps {
 }
 
 function Product(props: ProductProps) {
-
-
   return (
-   <div className="product">
+    <div className="product">
       {/* props 1 */}
       <ProductDate date={props.year} />
       {/* //props 2 */}
-      <ProductTitleAndCategory title={props.title}  />
+      <ProductTitleAndCategory title={props.title} />
       {/* //props 3  */}
       <ProductPrice price={props.price} />
       {/* //props 4 */}
